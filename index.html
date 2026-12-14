@@ -167,7 +167,12 @@
       display: none;
       flex-direction: column;
       gap: 16px;
-      padding: 20px 24px 24px;
+      position: fixed;
+      inset: 72px 0 0;
+      z-index: 99;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 24px;
       background-color: var(--bg-page);
       border-bottom: 1px solid var(--border-light);
     }
@@ -186,6 +191,11 @@
     .mobile-menu .btn-orange {
       width: fit-content;
       margin-top: 4px;
+      padding: 11px 22px;
+    }
+
+    body.mobile-menu-open {
+      overflow: hidden;
     }
 
     /* ================= VIEWS ================= */
@@ -787,14 +797,15 @@
       </button>
     </div>
 
-    <!-- Mobile / Tablet Dropdown Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#home" onclick="event.preventDefault(); navigateTo('home'); closeMobileMenu();">Home</a>
-      <a href="#services" onclick="event.preventDefault(); navigateToSection('services'); closeMobileMenu();">Services</a>
-      <a href="#about" onclick="event.preventDefault(); navigateTo('about'); closeMobileMenu();">About</a>
-      <a href="#contact" class="btn-orange" onclick="event.preventDefault(); navigateToSection('contact'); closeMobileMenu();">Contact Us</a>
-    </div>
   </header>
+
+  <!-- Mobile / Tablet Dropdown Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="event.preventDefault(); navigateTo('home'); closeMobileMenu();">Home</a>
+    <a href="#services" onclick="event.preventDefault(); navigateToSection('services'); closeMobileMenu();">Services</a>
+    <a href="#about" onclick="event.preventDefault(); navigateTo('about'); closeMobileMenu();">About</a>
+    <a href="#contact" class="btn-orange" onclick="event.preventDefault(); navigateToSection('contact'); closeMobileMenu();">Contact Us</a>
+  </div>
 
   <!-- ================= HOME PAGE VIEW ================= -->
   <main id="view-home" class="page-view active">
@@ -1028,11 +1039,13 @@
     hamburgerBtn.addEventListener('click', () => {
       const isOpen = mobileMenu.classList.toggle('open');
       hamburgerBtn.setAttribute('aria-expanded', isOpen);
+      document.body.classList.toggle('mobile-menu-open', isOpen);
     });
 
     function closeMobileMenu() {
       mobileMenu.classList.remove('open');
       hamburgerBtn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('mobile-menu-open');
     }
 
     function navigateTo(viewName) {
