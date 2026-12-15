@@ -83,7 +83,8 @@
     .header-inner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
+      gap: 48px;
       height: 72px;
     }
 
@@ -256,7 +257,7 @@
       padding: 12px 24px;
       font-size: clamp(36px, 5.2vw, 62px);
       font-weight: 700;
-      line-height: 1.08;
+      line-height: 1;
       margin-bottom: 20px;
       text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
     }
@@ -729,6 +730,7 @@
 
       .hamburger-btn {
         display: inline-flex;
+        margin-left: auto;
       }
 
       .services-grid {
@@ -844,7 +846,7 @@
         <div class="hero-card">
           <div class="hero-content">
             <div class="hero-eyebrow">VEL HOMES</div>
-            <h1 class="hero-title">Transform Your Home<br><br>Elevate Your Living Area</h1>
+            <h1 class="hero-title">Transform Your Home Elevate Your Living Area</h1>
             <p class="hero-subtitle">Premium Furniture &amp; Decor Solutions for Homes and Workspaces.</p>
             <p class="hero-caption">Careful preparation. Considered colour. A finish that feels like home.</p>
             <a href="#contact" class="btn-orange" onclick="event.preventDefault(); navigateToSection('contact');">Book Site Visit</a>
