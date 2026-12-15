@@ -154,7 +154,7 @@
     }
 
     .hamburger-btn {
-      display: flex;
+      display: none;
       grid-column: 3;
       justify-self: end;
       width: 40px;
@@ -727,6 +727,13 @@
     }
 
     /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (min-width: 961px) {
+      .mobile-menu,
+      .mobile-menu.open {
+        display: none;
+      }
+    }
+
     /* Tablet */
     @media (max-width: 960px) {
       .header-inner {
@@ -766,6 +773,10 @@
 
       .header-inner {
         height: 68px;
+      }
+
+      .mobile-menu {
+        inset: 68px 0 0;
       }
 
       .hero-section {
@@ -1091,6 +1102,10 @@
       hamburgerBtn.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('mobile-menu-open');
     }
+
+    window.matchMedia('(min-width: 961px)').addEventListener('change', (event) => {
+      if (event.matches) closeMobileMenu();
+    });
 
     function navigateTo(viewName) {
       document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
