@@ -123,11 +123,6 @@
       justify-self: center;
     }
 
-    .header-cta-desktop {
-      grid-column: 3;
-      justify-self: end;
-    }
-
     .desktop-nav a {
       font-size: 14px;
       font-weight: 500;
@@ -159,7 +154,9 @@
     }
 
     .hamburger-btn {
-      display: none;
+      display: flex;
+      grid-column: 3;
+      justify-self: end;
       width: 40px;
       height: 40px;
       align-items: center;
@@ -744,12 +741,7 @@
 
       .hamburger-btn {
         display: flex;
-      }
-
-      .header-cta-desktop {
-        display: inline-flex;
         grid-column: 2;
-        justify-self: end;
       }
 
       .services-grid {
@@ -774,12 +766,6 @@
 
       .header-inner {
         height: 68px;
-      }
-
-      .header-cta-desktop {
-        min-height: 40px;
-        padding-inline: 16px;
-        font-size: 13px;
       }
 
       .hero-section {
@@ -845,8 +831,6 @@
         <a href="#services" data-nav="services" onclick="event.preventDefault(); navigateToSection('services');">Services</a>
         <a href="#about" data-nav="about" onclick="event.preventDefault(); navigateTo('about');">About</a>
       </nav>
-
-      <a href="#contact" class="btn-orange header-cta-desktop" onclick="event.preventDefault(); navigateToSection('contact');">Contact Us</a>
 
       <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
