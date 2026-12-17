@@ -1150,10 +1150,17 @@
 
     function handleFormSubmit(e) {
       e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const location = document.getElementById('location').value.trim();
+      const service = document.getElementById('service').value;
+      const msg = 'Hi VEL HOMES, I would like to book a site visit.\nName: ' + name + '\nPhone: ' + phone + '\nLocation: ' + location + '\nService: ' + service;
+      window.open('https://wa.me/919652550444?text=' + encodeURIComponent(msg), '_blank');
       const status = document.getElementById('formStatus');
+      status.textContent = 'Thank you! Opening WhatsApp - please press Send to confirm your site visit request.';
       status.classList.add('show');
       e.target.reset();
-      setTimeout(() => status.classList.remove('show'), 6000);
+      setTimeout(() => status.classList.remove('show'), 8000);
     }
   </script>
 </body>
